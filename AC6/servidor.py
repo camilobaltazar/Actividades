@@ -20,14 +20,13 @@ def get_lista_de_controles() -> Response:
 
 @app.route("/controles/<string:nombre_control>", methods=["GET"])
 def get_control(nombre_control) -> Response:
-    """
-    Recibe requests de tipo GET al path /controles/{nombre_control}.
-    Debe retornar un Response con un json con 
-    los detalles del control contenidos en el archivo
-    correspondiente cargando el archivo json
-    """
-    pass
-
+    path_archivo = os.path.join("controles", f"{nombre_control}.json")
+    if not os.path.exists(path_archivo):
+        error = {"Mensaje": f"Control no encontrado: {nombre_control}"} 
+        return Response(json.dumps(error), estado=404, mimetype="aplication/json") 
+    with open(path_archivo, "r", encoding="utf-8") as archivo:
+        datos_control = json.load(archivo)
+    return Response(json.dumps(datos_control), status=200, mimetype='application/json')
 @app.route("/controles/<string:nombre_control>", methods=["POST"])
 def post_control_answer(nombre_control) -> Response:
     """

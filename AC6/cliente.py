@@ -10,18 +10,20 @@ class Cliente:
         self.usuario = usuario
 
     def get_controles(self) -> tuple[int, list]:
-        """
-        Llama al endpoint del servidor que retorna los nombres de
-        archivos de los controles. La respuesta obtenida es en json
-        """
-        pass
+        response = requests.get("http://localhost:5000/controles")
+        estado = response.estado
+        if estado==200:
+            lista_controles = response.json()
+        else:
+            lista_controles = []
+        return (estado, lista_controles) [cite: 48]
+            
 
     def get_preguntas_control(self, nombre_control: str) -> tuple[int, dict]:
-        """
-        Llama al endpoint del servidor que obtiene los detalles
-        del control. La respuesta obtenida es en json
-        """
-        pass
+        response = requests.get(f"http://localhost:4444/controles/{nombre_control}")
+        status_code = response.status_code
+        data = response.json()
+        return (status_code, data)
 
     def post_respuestas_control(
             self,
